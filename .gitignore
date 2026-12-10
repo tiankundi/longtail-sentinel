@@ -1,0 +1,18 @@
+# environment / secrets
+.env
+*.key
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# runtime state & generated reports (samples live under examples/)
+data/state/
+reports/
+
+# os / editors
+.DS_Store
+.idea/
+.vscode/
