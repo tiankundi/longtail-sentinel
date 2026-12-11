@@ -37,7 +37,7 @@ Built for the **Long Tail hackathon** (CoinGecko API × Superteam), AI Agents tr
 
 Scores are anomaly indicators, **not** investment advice.
 
-## Role of the CoinGecko API
+## How CoinGecko API is used
 
 CoinGecko is the agent's only data source, in two forms:
 
@@ -54,7 +54,7 @@ Without a key the agent automatically degrades to the free key-less public
 endpoints — same pipeline, lower limits. **Keys are read from the
 environment only; they are never written to disk or into this repository.**
 
-## Role of Solana
+## How Solana is used
 
 Solana is the chain being watched and the reason the product exists: its
 permissionless DEX ecosystem (Raydium, Pump.fun, Meteora, Orca…) creates
@@ -62,7 +62,17 @@ thousands of long-tail pools daily, far beyond manual monitoring. Every
 record in the watchlist is identified by its Solana pool address and token
 mint, and links out to its live chart.
 
-## Quick start
+## Screenshots
+
+Real output from the 2026-12-09 run (120 Solana pools scanned):
+
+![Daily watchlist](docs/screenshots/watchlist.png)
+
+![Why each token is on the list](docs/screenshots/why-listed.png)
+
+![Explainable scoring model](docs/screenshots/scoring-model.png)
+
+## Setup / Quick start
 
 Requirements: Python 3.11+ — **standard library only, nothing to install.**
 
@@ -99,6 +109,7 @@ longtail-sentinel/
 │   └── config.py          # weights, filters, env-based key handling
 ├── tests/test_scoring.py  # offline unit tests (fixtures, no network)
 ├── examples/              # a real watchlist produced by an actual run
+├── docs/screenshots/      # screenshots from a real run
 ├── data/state/            # runtime snapshots (git-ignored)
 └── reports/               # generated watchlists (git-ignored)
 ```
